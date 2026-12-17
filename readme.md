@@ -1,112 +1,118 @@
-# Bitcoin Price Prediction using ARIMA and LSTM
+# Bitcoin Price Prediction with ARIMA and LSTM
 
-A research-oriented forecasting framework for analyzing and predicting Bitcoin price movements using **Statistical Modeling Autoregressive Integrated Moving Average (ARIMA)** and **Deep Learning Long Short-term Memory (LSTM)**.
-The system compares model performance and evaluates their suitability for different time-series data characteristics.
+A comparison of two ways to forecast Bitcoin prices: ARIMA, a classical statistical model, and LSTM, a recurrent neural network. Each model has its own Jupyter notebook. Both are scored with the same four error metrics and plotted against the actual price for 2023. On this data, ARIMA was more accurate than LSTM.
 
----
+## Contents
 
-## Project Overview
+- [Objectives](#objectives)
+- [Results](#results)
+- [Models](#models)
+- [Evaluation](#evaluation)
+- [Tech stack](#tech-stack)
+- [Project structure](#project-structure)
+- [How to run](#how-to-run)
+- [Notes](#notes)
+- [Contact](#contact)
 
-This project presents a comparative research study between **classical time-series forecasting and modern deep learning approaches** for cryptocurrency price prediction.  
-It integrates statistical analysis with neural network modeling to evaluate how different techniques perform on Bitcoin price data under varying assumptions such as stationarity and non-linearity.
-The system is implemented in **Python using Jupyter Notebook** for transparency, experimentation, and reproducibility..
+## Objectives
 
-### Key Objectives
-- Forecast Bitcoin prices using ARIMA and LSTM models
-- Compare statistical and deep learning approaches for time-series prediction
-- Evaluate model accuracy and forecasting behavior
-- Identify conditions where traditional models outperform neural networks
-- Maintain research clarity, reproducibility, and performance transparency
+- Forecast Bitcoin prices with ARIMA and with LSTM.
+- Compare a statistical model and a deep learning model on the same time series.
+- Measure accuracy and look at how each forecast behaves.
+- Find conditions where a classical model beats a neural network.
 
----
+## Results
 
-## System Architecture
+### ARIMA
 
-The framework consists of two primary forecasting modules:
-1. **ARIMA Forecasting Module (Statistical Model)**
-   - Performs time-series stationarity checks
-   - Applies differencing and parameter tuning
-   - Builds ARIMA(p, d, q) model
-   - Generates future Bitcoin price forecasts
-   - Evaluates performance using error metrics
+![ARIMA predicted and actual Bitcoin price, 2023](images/Arima_graph.png)
 
-2. **LSTM Forecasting Module (Deep Learning Model)**
-   - Normalizes and sequences time-series data
-   - Builds a Long Short-Term Memory neural network
-   - Learns temporal dependencies in Bitcoin price movements
-   - Generates multi-step forecasts
-   - Evaluates performance against actual prices
+The predicted line stays close to the actual price all year, including the sharp rise in November and December.
 
----
+### LSTM
 
-## Technologies Used
+![LSTM predicted and actual Bitcoin price, 2023](images/LSTM_graph.png)
 
-### Programming & Libraries
-- **Python** 3.x
-- **Pandas, NumPy** – Data preprocessing and numerical operations
-- **Matplotlib / Seaborn** – Data visualization
-- **Statsmodels** – ARIMA implementation
-- **TensorFlow / Keras** – LSTM neural network modeling
+The predicted line is smoother and sits below the actual price on most days. The gap is widest during the November and December rally.
 
-### Tools & Environment
-- **Jupyter Notebook** – Experimentation & reproducibility
-- **Git & GitHub** – Version control
+### Reading the two graphs
 
----
+- ARIMA tracks the actual price more closely than LSTM does.
+- In both graphs the predicted line follows the actual line with a delay of about a day. The error metrics are therefore a better basis for comparing the models than the graphs alone.
+- A simpler model beat a more complex one here. No model wins on every time series, and the best choice depends on how the data behaves.
 
-## Time-Series Modeling Details
+## Models
 
-### 1.ARIMA Model
-- **Type**: Statistical Forecasting Model
-- **Best For**: Stationary data with structured patterns
-- **Strengths**:
-  - Interpretable parameters
-  - Effective for linear trends and seasonality
-  - Lower computational cost
-- **Limitations**:
-  - Struggles with nonlinear patterns
-  - Sensitive to sudden market shocks and outliers
+ARIMA module:
+1. Checks the series for stationarity.
+2. Applies differencing and tunes the parameters.
+3. Builds an ARIMA(p, d, q) model.
+4. Generates forecasts of future Bitcoin prices.
+5. Scores the forecasts with error metrics.
 
-### 2.LSTM Model
-- **Type**: Deep Learning Sequential Model
-- **Best For**: Complex, nonlinear, and non-stationary data
-- **Strengths**:
-  - Learns long-term temporal dependencies
-  - Handles nonlinear patterns effectively
-  - Minimal manual feature engineering
-- **Limitations**:
-  - Computationally intensive
-  - Requires careful tuning and regularization
-  - Less interpretable than statistical models
+LSTM module:
+1. Normalizes the data and builds input sequences.
+2. Builds a Long Short-Term Memory network.
+3. Trains it on the temporal patterns in Bitcoin prices.
+4. Generates multi-step forecasts.
+5. Scores the forecasts against actual prices.
 
-### Evaluation Metrics:
-- Both models were evaluated using standard regression error metrics:
-    - Mean Absolute Error (MAE)
-    - Mean Squared Error (MSE)
-    - Root Mean Squared Error (RMSE)
-    - Mean Absolute Percentage Error (MAPE)
-- Performance comparison was conducted between predicted and actual Bitcoin prices.
+| | ARIMA | LSTM |
+|---|---|---|
+| Type | Statistical model | Deep learning sequence model |
+| Works best on | Stationary data with structured patterns | Complex, nonlinear and non-stationary data |
+| Strengths | Interpretable parameters, handles linear trends and seasonality, low computational cost | Learns long-term dependencies, handles nonlinear patterns, needs little manual feature engineering |
+| Limitations | Struggles with nonlinear patterns, sensitive to sudden shocks and outliers | Computationally heavy, needs careful tuning and regularization, harder to interpret |
 
----
+## Evaluation
 
-## Model Comparison Findings
+Both models are scored on predicted against actual Bitcoin prices with four regression metrics:
 
-- The dataset used in this project was relatively clean and stationary
-- Under these conditions, ARIMA achieved higher forecasting accuracy than LSTM
-- This demonstrates that model effectiveness depends on data characteristics, not just model complexity
-There is no universally superior model the best choice depends on the structure and behavior of the time-series data.
+- Mean Absolute Error (MAE)
+- Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
+- Mean Absolute Percentage Error (MAPE)
 
----
+## Tech stack
 
-## Project Structure
+| Area | Tools |
+|---|---|
+| Language | Python 3 |
+| Data | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| ARIMA | Statsmodels |
+| LSTM | TensorFlow and Keras |
+| Environment | Jupyter Notebook, Git and GitHub |
 
-```text
+## Project structure
+
+```
 bitcoin-price-prediction/
-│
 ├── notebooks/
-│   └── ARIMA.ipynb
+│   ├── ARIMA.ipynb
 │   └── LSTM.ipynb
-│
-├── README.md
+├── images/
+│   ├── Arima_graph.png
+│   └── LSTM_graph.png
 ├── requirements.txt
 ├── .gitignore
+└── README.md
+```
+
+## How to run
+
+1. Install the dependencies with `pip install -r requirements.txt`.
+2. Open `notebooks/ARIMA.ipynb` and `notebooks/LSTM.ipynb` in Jupyter.
+3. Run all cells in order. Each notebook draws its own predicted against actual graph.
+
+## Notes
+
+- The results cover Bitcoin over the period shown in the graphs. They do not show how the models behave on other assets or other periods.
+- This project is a study of forecasting methods and is not investment advice.
+
+## Contact
+
+Atharv Dhole
+
+- LinkedIn: https://www.linkedin.com/in/atharv-dhole/
+- Email: atharvdhole22@gmail.com
